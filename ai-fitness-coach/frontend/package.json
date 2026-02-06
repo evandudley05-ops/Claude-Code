@@ -3,13 +3,19 @@
   "version": "1.0.0",
   "description": "AI-powered fitness coaching application",
   "main": "electron.js",
+  "author": "AI Fitness Coach",
+  "license": "MIT",
   "scripts": {
     "dev": "concurrently \"npm run dev:vite\" \"npm run dev:electron\"",
     "dev:vite": "vite",
     "dev:electron": "wait-on http://localhost:5173 && electron .",
     "build": "vite build",
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:dmg": "npm run build && electron-builder --mac dmg",
     "preview": "vite preview",
-    "electron": "electron ."
+    "electron": "electron .",
+    "start": "electron .",
+    "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
     "react": "^18.2.0",
@@ -25,9 +31,36 @@
     "@vitejs/plugin-react": "^4.2.1",
     "concurrently": "^8.2.2",
     "electron": "^28.2.0",
+    "electron-builder": "^24.9.1",
     "vite": "^5.0.12",
     "wait-on": "^7.2.0"
   },
-  "author": "AI Fitness Coach",
-  "license": "MIT"
+  "build": {
+    "appId": "com.aifitness.coach",
+    "productName": "AI Fitness Coach",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron.js",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.healthcare-fitness",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["universal"]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "AI Fitness Coach",
+      "contents": [
+        { "x": 130, "y": 220 },
+        { "x": 410, "y": 220, "type": "link", "path": "/Applications" }
+      ]
+    }
+  }
 }
